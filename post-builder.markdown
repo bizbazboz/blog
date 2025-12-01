@@ -103,6 +103,10 @@ robots: noindex
     const copyBtn = document.getElementById('pb-copy');
     const generateBtn = document.getElementById('pb-generate');
     const statusMsg = document.getElementById('pb-status');
+    const cookieName = 'tt_post_draft';
+    const cookieDays = 7;
+    const maxCookieSize = 3800; // cookie storage limit guard
+    let suppressDirty = false;
 
     const now = new Date();
     const pad = (value) => String(value).padStart(2, '0');
@@ -111,6 +115,7 @@ robots: noindex
 
     let latestContent = '';
     let latestFilename = 'new-post.markdown';
+      let isDirty = false;
     const tokenState = {
       categories: [],
       keywords: [],
@@ -135,9 +140,49 @@ robots: noindex
       statusMsg.dataset.tone = tone;
     };
 
+    const setCookie = (name, value, days) => {
+      const expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+    };
+
+    const getCookie = (name) => {
+      const cookieString = `; ${document.cookie}`;
+      const parts = cookieString.split(`; ${name}=`);
+      if (parts.length === 2) {
+        return decodeURIComponent(parts.pop().split(';').shift());
+      }
+      return null;
+    };
+
+    const collectDraftData = () => ({
+      title: titleInput.value,
+      date: dateInput.value,
+      description: descriptionInput.value,
+      body: bodyInput.value,
+      slug: slugInput.value,
+      categories: tokenState.categories,
+      keywords: tokenState.keywords,
+    });
+
+    const saveDraft = () => {
+      try {
+        const payload = JSON.stringify(collectDraftData());
+        if (payload.length > maxCookieSize) {
+          setStatus('Draft too large to autosave. Download soon to avoid loss.', 'warn');
+          return;
+        }
+        setCookie(cookieName, payload, cookieDays);
+      } catch (error) {
+        console.warn('Unable to save draft cookie', error);
+      }
+    };
+
     const markDirty = () => {
+      if (suppressDirty) return;
       downloadBtn.disabled = true;
       copyBtn.disabled = true;
+        isDirty = true;
+      saveDraft();
       setStatus('Draft updated. Hit “Generate preview” to refresh export.', 'warn');
     };
 
@@ -217,6 +262,8 @@ robots: noindex
       output.textContent = latestContent;
       downloadBtn.disabled = false;
       copyBtn.disabled = false;
+        isDirty = false;
+      saveDraft();
       setStatus(`Preview ready · ${latestFilename}`, 'ready');
     };
 
@@ -275,6 +322,38 @@ robots: noindex
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       setStatus(`Downloaded ${latestFilename}`, 'success');
     });
+
+    const restoreDraft = () => {
+      const raw = getCookie(cookieName);
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        suppressDirty = true;
+        titleInput.value = data.title || '';
+        dateInput.value = data.date || localISO;
+        descriptionInput.value = data.description || '';
+        bodyInput.value = data.body || '';
+        slugInput.value = data.slug || '';
+        tokenState.categories = Array.isArray(data.categories) ? data.categories : [];
+        tokenState.keywords = Array.isArray(data.keywords) ? data.keywords : [];
+        renderTokens('categories');
+        renderTokens('keywords');
+        suppressDirty = false;
+        downloadBtn.disabled = true;
+        copyBtn.disabled = true;
+        setStatus('Draft restored from cookies. Generate preview to continue.', 'ready');
+      } catch (error) {
+        console.warn('Unable to parse draft cookie', error);
+      }
+    };
+
+    restoreDraft();
+
+      window.addEventListener('beforeunload', (event) => {
+        if (!isDirty) return;
+        event.preventDefault();
+        event.returnValue = '';
+      });
 
   })();
 </script>
