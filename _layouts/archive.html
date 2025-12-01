@@ -1,0 +1,163 @@
+---
+layout: default
+---
+<section class="terminal-grid archive">
+  <header class="archive-header">
+    <p class="prompt">&gt; ls -a /transmissions</p>
+    <h1>{{ page.title | default: 'All Posts' }}</h1>
+    {% if page.description %}
+    <p class="archive-description">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  {% assign keyword_buffer = '' %}
+  {% for post in site.posts %}
+    {% if post.keywords %}
+      {% for keyword in post.keywords %}
+        {% assign keyword_buffer = keyword_buffer | append: keyword | append: '||' %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+  {% assign archive_keywords = keyword_buffer | split: '||' | uniq | sort_natural %}
+
+  <div class="archive-controls">
+    <label class="archive-filter-label" for="archive-filter-search">Filter by title</label>
+    <input
+      id="archive-filter-search"
+      type="search"
+      placeholder="grep titles..."
+      aria-label="Filter posts by title"
+      class="archive-filter-input"
+    />
+    {% if archive_keywords and archive_keywords.size > 1 %}
+    <div class="archive-tag-filter" role="group" aria-label="Filter by keyword">
+      <button class="tag-chip active" data-keyword="all" type="button">all keywords</button>
+      {% for keyword in archive_keywords %}
+      {% unless keyword == '' %}
+      <button class="tag-chip" data-keyword="{{ keyword }}" type="button">{{ keyword }}</button>
+      {% endunless %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="archive-results" id="archive-results">
+    {% for post in site.posts %}
+    <article
+      class="archive-card"
+      data-title="{{ post.title | downcase }}"
+      data-keywords="{{ post.keywords | join: ',' }}"
+    >
+      <div class="archive-card-body">
+        <p class="archive-card-date">{{ post.date | date: '%B %d, %Y' }}</p>
+        <h2 class="archive-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p class="archive-card-excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</p>
+      </div>
+      {% if post.keywords and post.keywords != empty %}
+      <div class="archive-card-tags">
+        {% for keyword in post.keywords %}
+        <span class="tag" data-tag="{{ keyword }}">{{ keyword }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="archive-empty" id="archive-empty" hidden>No posts match that filter. Try another keyword or term.</p>
+</section>
+
+<script>
+  (function () {
+    const searchInput = document.getElementById('archive-filter-search');
+    const keywordButtons = document.querySelectorAll('.archive-tag-filter .tag-chip');
+    const emptyState = document.getElementById('archive-empty');
+    const cards = Array.from(document.querySelectorAll('.archive-card')).map((card) => ({
+      node: card,
+      title: (card.dataset.title || '').toLowerCase(),
+      keywords: (card.dataset.keywords || '')
+        .split(',')
+        .map((keyword) => keyword.trim().toLowerCase())
+        .filter(Boolean),
+    }));
+
+    const params = new URLSearchParams(window.location.search);
+    const initialKeywordParam = (params.get('keyword') || params.get('tag') || '').toLowerCase();
+    const initialQueryParam = params.get('q') || params.get('title') || '';
+
+    if (searchInput && initialQueryParam) {
+      searchInput.value = initialQueryParam;
+    }
+
+    let activeKeyword = 'all';
+    const keywordButtonList = keywordButtons ? Array.from(keywordButtons) : [];
+
+    if (initialKeywordParam && keywordButtonList.length) {
+      const initialButton = keywordButtonList.find(
+        (button) => (button.dataset.keyword || 'all').toLowerCase() === initialKeywordParam
+      );
+      if (initialButton) {
+        activeKeyword = initialKeywordParam;
+        keywordButtonList.forEach((btn) => btn.classList.toggle('active', btn === initialButton));
+      }
+    }
+
+    const syncQueryParams = () => {
+      const nextParams = new URLSearchParams(window.location.search);
+      if (activeKeyword && activeKeyword !== 'all') {
+        nextParams.set('keyword', activeKeyword);
+      } else {
+        nextParams.delete('keyword');
+      }
+
+      const currentQuery = searchInput ? searchInput.value.trim() : '';
+      if (currentQuery) {
+        nextParams.set('q', currentQuery);
+      } else {
+        nextParams.delete('q');
+      }
+
+      const nextQueryString = nextParams.toString();
+      const targetUrl = nextQueryString ? `${window.location.pathname}?${nextQueryString}` : window.location.pathname;
+      const currentUrl = `${window.location.pathname}${window.location.search}`;
+      if (targetUrl !== currentUrl) {
+        window.history.replaceState({}, '', targetUrl);
+      }
+    };
+
+    const applyFilters = () => {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const matchesTitle = card.title.includes(query);
+        const matchesKeyword = activeKeyword === 'all' || card.keywords.includes(activeKeyword);
+        const isVisible = matchesTitle && matchesKeyword;
+        card.node.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      if (emptyState) emptyState.hidden = visibleCount !== 0;
+      syncQueryParams();
+    };
+
+    if (searchInput) {
+      const triggerFilter = () => applyFilters();
+      searchInput.addEventListener('input', triggerFilter);
+      searchInput.addEventListener('search', triggerFilter);
+    }
+
+    if (keywordButtonList.length) {
+      keywordButtonList.forEach((button) => {
+        const keyword = (button.dataset.keyword || 'all').toLowerCase();
+        button.dataset.keyword = keyword;
+        button.addEventListener('click', () => {
+          activeKeyword = keyword;
+          keywordButtonList.forEach((btn) => btn.classList.toggle('active', btn === button));
+          applyFilters();
+        });
+      });
+    }
+
+    applyFilters();
+  })();
+</script>

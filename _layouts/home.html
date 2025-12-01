@@ -2,17 +2,28 @@
 layout: default
 ---
 <section class="hero">
-  <p class="prompt">&gt; cat ~/README</p>
+  <p class="prompt">{{ site.hero.prompt | default: '> cat ~/README' }}</p>
   <h1>{{ site.title }}</h1>
   <p class="meta">{{ site.description }}</p>
+  {% if site.hero.actions and site.hero.actions != empty %}
   <div class="hero-actions">
-    <a class="btn" href="{{ '/about/' | relative_url }}">about</a>
-    <a class="btn secondary" href="{{ '/feed.xml' | relative_url }}">rss feed</a>
+    {% for action in site.hero.actions %}
+    {% assign action_url = action.url | default: '/' %}
+    {% if action_url contains '://' %}
+    {% assign action_href = action_url %}
+    {% else %}
+    {% assign action_href = action_url | relative_url %}
+    {% endif %}
+    <a class="btn{% if action.style == 'secondary' %} secondary{% endif %}" href="{{ action_href }}">
+      {{ action.label | default: 'link' }}
+    </a>
+    {% endfor %}
   </div>
+  {% endif %}
 </section>
 
 <section class="terminal-grid">
-  <h2 class="section-title">latest transmissions</h2>
+  <h2 class="section-title">{{ site.hero.section_title | default: 'latest transmissions' }}</h2>
   <div class="post-grid">
     {% for post in site.posts %}
     <article class="post-card">
@@ -21,10 +32,10 @@ layout: default
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       </h3>
       <p>{{ post.excerpt | strip_html | truncate: 170 }}</p>
-      {% if post.categories and post.categories != empty %}
+      {% if post.keywords and post.keywords != empty %}
       <div class="post-tags">
-        {% for category in post.categories %}
-        <span class="tag">{{ category }}</span>
+        {% for keyword in post.keywords %}
+        <span class="tag">{{ keyword }}</span>
         {% endfor %}
       </div>
       {% endif %}

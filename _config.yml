@@ -25,14 +25,9 @@ description: >-
 lang: en
 timezone: UTC
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://bizbazboz.uk"
+url: "https://terminal-transmission.dev"
 twitter_username: terminaltx
 github_username:  bizbazboz
-keywords:
-  - cybersecurity
-  - hacking
-  - jekyll
-  - terminal
 social:
   name: Terminal Transmission
   links:
@@ -43,6 +38,35 @@ author:
   email: ops@example.com
   url: https://terminal-transmission.dev/about/
 
+nav_links:
+  - label: home
+    url: /
+  - label: posts
+    url: /posts/
+  - label: about
+    url: /about/
+  - label: rss
+    url: /feed.xml
+
+hero:
+  prompt: "> cat ~/README"
+  section_title: latest transmissions
+  actions:
+    - label: about
+      url: /about/
+      style: primary
+    - label: rss feed
+      url: /feed.xml
+      style: secondary
+
+prompts:
+  page_prefix: "> open "
+  post_prefix: "> tail -f "
+
+footer:
+  tagline: running on Cloudflare Pages + Jekyll
+  contact_label: contact
+
 # Build settings
 theme: null
 plugins:
@@ -50,7 +74,7 @@ plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
 
-permalink: /:categories/:year/:month/:day/:title/
+permalink: /posts/:title/
 
 defaults:
   - scope:
@@ -59,17 +83,13 @@ defaults:
     values:
       layout: post
       robots: index,follow
-      keywords:
-        - logbook
-        - incident-response
+      author: Terminal Transmission Ops
   - scope:
       path: ""
       type: "pages"
     values:
       layout: page
       robots: index,follow
-      keywords:
-        - terminal-transmission
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -91,4 +111,3 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
-  - README.md

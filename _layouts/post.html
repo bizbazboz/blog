@@ -2,21 +2,35 @@
 layout: default
 ---
 <article class="content-card">
-  <p class="prompt">&gt; tail -f {{ page.title | slugify }}</p>
+  <p class="prompt">{{ site.prompts.post_prefix | default: '> tail -f ' }}{{ page.title | slugify }}</p>
   <header>
     <h1>{{ page.title }}</h1>
     <div class="post-meta">
-      <span>{{ page.date | date: '%B %d, %Y' }}</span>
-      {% if page.categories %}
-      <span class="post-tags">
-        {% for category in page.categories %}
-        <span class="tag">{{ category }}</span>
+      <div class="post-meta-line">
+        <span class="post-date">{{ page.date | date: '%B %d, %Y' }}</span>
+        <span class="post-author">by {{ page.author | default: site.author.name }}</span>
+      </div>
+      {% if page.keywords %}
+      <div class="post-tags">
+        {% for keyword in page.keywords %}
+        <a class="tag" href="{{ '/posts/' | relative_url }}?keyword={{ keyword | uri_escape }}">{{ keyword }}</a>
         {% endfor %}
-      </span>
+      </div>
       {% endif %}
     </div>
   </header>
   <div class="post-body">
+    {% if page.banner_image %}
+    <figure class="post-banner">
+      <img src="{{ page.banner_image | strip }}" alt="{{ page.banner_image_name | default: page.title | escape }}" />
+      {% if page.banner_image_name or page.banner_image_type %}
+      <figcaption>
+        {{ page.banner_image_name | default: 'banner' }}
+        {% if page.banner_image_type %}<span>({{ page.banner_image_type }})</span>{% endif %}
+      </figcaption>
+      {% endif %}
+    </figure>
+    {% endif %}
     {{ content }}
   </div>
 </article>

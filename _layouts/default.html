@@ -33,19 +33,27 @@
 
     <header class="site-header">
       <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      {% if site.nav_links and site.nav_links != empty %}
       <nav class="site-nav" aria-label="Primary">
-        <a href="{{ '/' | relative_url }}">home</a>
-        <a href="{{ '/about/' | relative_url }}">about</a>
-        <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+        {% for link in site.nav_links %}
+        {% assign nav_url = link.url | default: '/' %}
+        {% if nav_url contains '://' %}
+        {% assign nav_href = nav_url %}
+        {% else %}
+        {% assign nav_href = nav_url | relative_url %}
+        {% endif %}
+        <a href="{{ nav_href }}">{{ link.label | default: 'link' }}</a>
+        {% endfor %}
       </nav>
+      {% endif %}
     </header>
 
     <main class="site-main">{{ content }}</main>
 
     <footer class="site-footer">
-      <p>© {{ site.time | date: '%Y' }} {{ site.title }} · running on Cloudflare Pages + Jekyll</p>
+      <p>© {{ site.time | date: '%Y' }} {{ site.title }} · {{ site.footer.tagline | default: 'running on Cloudflare Pages + Jekyll' }}</p>
       <p>
-        <a href="mailto:{{ site.email }}">contact</a>
+        <a href="mailto:{{ site.email }}">{{ site.footer.contact_label | default: 'contact' }}</a>
       </p>
     </footer>
   </body>

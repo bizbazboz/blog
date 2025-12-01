@@ -1,10 +1,15 @@
 ---
 layout: default
 ---
+{% assign frame_content = page.frame %}
+{% if frame_content == false %}
+  {{ content }}
+{% else %}
 <article class="content-card">
-  <p class="prompt">&gt; open {{ page.title | default: 'document' }}</p>
+  <p class="prompt">{{ site.prompts.page_prefix | default: '> open ' }}{{ page.title | default: 'document' }}</p>
   <h1>{{ page.title }}</h1>
   <div class="content-body">
     {{ content }}
   </div>
 </article>
+{% endif %}
