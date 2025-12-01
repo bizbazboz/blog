@@ -2,17 +2,22 @@
 layout: page
 title: About
 permalink: /about/
+description: Learn more about the crew behind Terminal Transmission.
 ---
 
-This is the base Jekyll theme. You can find out more info about customizing your Jekyll theme, as well as basic Jekyll usage documentation at [jekyllrb.com](https://jekyllrb.com/)
+This lab is a rolling logbook for experiments, shell tricks, and half-finished prototypes. I keep
+notes in public so future-me (and you) can grep through the lessons without digging through old
+terminals.
 
-You can find the source code for Minima at GitHub:
-[jekyll][jekyll-organization] /
-[minima](https://github.com/jekyll/minima)
+## Stack
 
-You can find the source code for Jekyll at GitHub:
-[jekyll][jekyll-organization] /
-[jekyll](https://github.com/jekyll/jekyll)
+- **Platform:** Cloudflare Pages + Jekyll
+- **Editor:** Neovim & VS Code, depending on the hour
+- **Languages:** Ruby, Go, JavaScript, whatever solves the puzzle
 
+## Why the hacker aesthetic?
 
-[jekyll-organization]: https://github.com/jekyll
+Because dark terminals still feel like home. Everything here is designed to echo that feeling: high
+contrast, monospace type, and a hint of phosphor glow.
+
+If you want to collaborate, drop a line at [{{ site.email }}](mailto:{{ site.email }}).

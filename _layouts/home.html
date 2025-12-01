@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<section class="hero">
+  <p class="prompt">&gt; cat ~/README</p>
+  <h1>{{ site.title }}</h1>
+  <p class="meta">{{ site.description }}</p>
+  <div class="hero-actions">
+    <a class="btn" href="{{ '/about/' | relative_url }}">about</a>
+    <a class="btn secondary" href="{{ '/feed.xml' | relative_url }}">rss feed</a>
+  </div>
+</section>
+
+<section class="terminal-grid">
+  <h2 class="section-title">latest transmissions</h2>
+  <div class="post-grid">
+    {% for post in site.posts %}
+    <article class="post-card">
+      <span class="post-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+      <h3>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h3>
+      <p>{{ post.excerpt | strip_html | truncate: 170 }}</p>
+      {% if post.categories and post.categories != empty %}
+      <div class="post-tags">
+        {% for category in post.categories %}
+        <span class="tag">{{ category }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% else %}
+    <p>No transmissions yet. Launch your first post with `bundle exec jekyll post`.</p>
+    {% endfor %}
+  </div>
+</section>

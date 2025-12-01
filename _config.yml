@@ -18,21 +18,48 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Your awesome title
-email: your-email@example.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+title: Terminal Transmission
+email: ops@example.com
+description: >-
+  Field notes, packet captures, and late-night debugging sessions from a neon-lit command line.
+lang: en
+timezone: UTC
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: jekyllrb
-github_username:  jekyll
+url: "https://terminal-transmission.dev"
+twitter_username: terminaltx
+github_username:  bizbazboz
+social:
+  name: Terminal Transmission
+  links:
+    - https://github.com/bizbazboz/blog
+
+author:
+  name: Terminal Transmission Ops
+  email: ops@example.com
+  url: https://terminal-transmission.dev/about/
 
 # Build settings
-theme: minima
+theme: null
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+permalink: /:categories/:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+      robots: index,follow
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: page
+      robots: index,follow
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -42,14 +69,15 @@ plugins:
 # Excluded items can be processed by explicitly listing the directories or
 # their entries' file path in the `include:` list.
 #
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+exclude:
+  - build_and_serve.sh
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/

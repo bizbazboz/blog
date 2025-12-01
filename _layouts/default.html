@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0aff9d" />
+    <meta name="author" content="{{ page.author | default: site.author.name }}" />
+    <meta name="robots" content="{{ page.robots | default: 'index,follow' }}" />
+    <title>
+      {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}" />
+    <link rel="stylesheet" href="{{ '/assets/css/hacker.css' | relative_url }}" />
+    {% seo %}
+    {% feed_meta %}
+  </head>
+  <body>
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="scanline" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="{{ '/' | relative_url }}">home</a>
+        <a href="{{ '/about/' | relative_url }}">about</a>
+        <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+      </nav>
+    </header>
+
+    <main class="site-main">{{ content }}</main>
+
+    <footer class="site-footer">
+      <p>© {{ site.time | date: '%Y' }} {{ site.title }} · running on Cloudflare Pages + Jekyll</p>
+      <p>
+        <a href="mailto:{{ site.email }}">contact</a>
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,346 @@
+:root {
+  --bg: #030d11;
+  --bg-alt: #041920;
+  --grid: rgba(0, 255, 170, 0.05);
+  --text: #d6fff6;
+  --muted: #6ee0c1;
+  --accent: #3cff96;
+  --accent-soft: rgba(60, 255, 150, 0.2);
+  --danger: #ff3366;
+  --font-stack: "Fira Code", "JetBrains Mono", "Source Code Pro", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-stack);
+  background: radial-gradient(circle at top, var(--bg-alt) 0%, var(--bg) 55%, #000 100%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(transparent 14px, var(--grid) 15px),
+    linear-gradient(90deg, transparent 14px, var(--grid) 15px);
+  background-size: 15px 15px;
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.scanline {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.2) 3px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(2, 10, 12, 0.9);
+  border-bottom: 1px solid var(--accent-soft);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 5vw;
+}
+
+.site-title {
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  color: var(--text);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.site-nav a:hover {
+  background: var(--accent-soft);
+}
+
+.site-main {
+  position: relative;
+  z-index: 2;
+  padding: 4rem 5vw 5rem;
+}
+
+.hero {
+  background: rgba(3, 13, 17, 0.9);
+  border: 1px solid var(--accent-soft);
+  border-radius: 8px;
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 0 35px rgba(60, 255, 150, 0.1);
+}
+
+.prompt {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero .meta {
+  color: var(--muted);
+  max-width: 55ch;
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.5rem 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn.secondary {
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: #011005;
+}
+
+.btn.secondary:hover {
+  background: var(--muted);
+  color: #001610;
+}
+
+.section-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.post-card {
+  background: rgba(2, 16, 20, 0.9);
+  border: 1px solid var(--accent-soft);
+  border-radius: 8px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 230px;
+}
+
+.post-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(60, 255, 150, 0.08);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.post-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.post-card h3 {
+  margin-top: 0.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.post-card p {
+  margin: 0 0 1rem;
+  color: #c1fff2;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  border: 1px solid var(--accent-soft);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-radius: 999px;
+}
+
+.content-card {
+  background: rgba(2, 16, 20, 0.95);
+  border: 1px solid var(--accent-soft);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+.content-card h1,
+.content-card h2,
+.content-card h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.content-body p,
+.post-body p {
+  margin-bottom: 1.2rem;
+}
+
+.content-body code,
+.post-body code {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+  border: 1px solid rgba(60, 255, 150, 0.2);
+}
+
+pre {
+  background: #000b0c;
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(60, 255, 150, 0.2);
+  overflow-x: auto;
+}
+
+.site-footer {
+  padding: 2rem 5vw 4rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--accent-soft);
+  background: rgba(2, 10, 12, 0.9);
+}
+
+.site-footer a {
+  color: var(--accent);
+}
+
+.terminal-grid {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid rgba(60, 255, 150, 0.2);
+  position: relative;
+}
+
+.terminal-grid::before {
+  content: "status: online";
+  position: absolute;
+  top: -0.8rem;
+  right: 1rem;
+  font-size: 0.75rem;
+  color: var(--accent);
+  padding: 0 0.5rem;
+  background: #010707;
+}
+
+.alert {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .site-main {
+    padding: 2.5rem 1.2rem 3rem;
+  }
+
+  .terminal-grid {
+    padding: 1.2rem;
+  }
+
+  .hero {
+    padding: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+    line-height: 1.3;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn,
+  .hero-actions .btn.secondary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .post-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-card {
+    padding: 1.2rem;
+  }
+}

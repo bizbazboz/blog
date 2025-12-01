@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="content-card">
+  <p class="prompt">&gt; tail -f {{ page.title | slugify }}</p>
+  <header>
+    <h1>{{ page.title }}</h1>
+    <div class="post-meta">
+      <span>{{ page.date | date: '%B %d, %Y' }}</span>
+      {% if page.categories %}
+      <span class="post-tags">
+        {% for category in page.categories %}
+        <span class="tag">{{ category }}</span>
+        {% endfor %}
+      </span>
+      {% endif %}
+    </div>
+  </header>
+  <div class="post-body">
+    {{ content }}
+  </div>
+</article>
