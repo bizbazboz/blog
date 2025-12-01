@@ -25,9 +25,14 @@ description: >-
 lang: en
 timezone: UTC
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://terminal-transmission.dev"
+url: "https://bizbazboz.uk"
 twitter_username: terminaltx
 github_username:  bizbazboz
+keywords:
+  - cybersecurity
+  - hacking
+  - jekyll
+  - terminal
 social:
   name: Terminal Transmission
   links:
@@ -54,12 +59,17 @@ defaults:
     values:
       layout: post
       robots: index,follow
+      keywords:
+        - logbook
+        - incident-response
   - scope:
       path: ""
       type: "pages"
     values:
       layout: page
       robots: index,follow
+      keywords:
+        - terminal-transmission
 
 # Exclude from processing.
 # The following items will not be processed, by default.
@@ -81,3 +91,4 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
+  - README.md

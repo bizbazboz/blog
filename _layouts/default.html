@@ -8,6 +8,10 @@
     <meta name="theme-color" content="#0aff9d" />
     <meta name="author" content="{{ page.author | default: site.author.name }}" />
     <meta name="robots" content="{{ page.robots | default: 'index,follow' }}" />
+    {% assign meta_keywords = page.keywords | default: site.keywords %}
+    {% if meta_keywords %}
+    <meta name="keywords" content="{{ meta_keywords | join: ', ' }}" />
+    {% endif %}
     <title>
       {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
     </title>
