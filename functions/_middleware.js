@@ -4,8 +4,8 @@ export async function onRequest(context) {
 
   const url = new URL(context.request.url);
 
-  // Only protect /post-builder and subpaths
-  if (url.pathname.startsWith("/post-builder")) {
+  // Only protect /admin and subpaths
+  if (url.pathname.startsWith("/admin")) {
     const authHeader = context.request.headers.get("Authorization");
 
     if (!authHeader || !checkAuth(authHeader, USERNAME, PASSWORD)) {
