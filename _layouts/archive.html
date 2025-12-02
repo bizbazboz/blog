@@ -49,14 +49,26 @@ layout: default
       data-keywords="{{ post.keywords | join: ',' }}"
     >
       <div class="archive-card-body">
-        <p class="archive-card-date">{{ post.date | date: '%B %d, %Y' }}</p>
+        {% capture reading_minutes %}{% include reading-time.html content=post.content %}{% endcapture %}
+        {% assign reading_minutes = reading_minutes | strip %}
+        <p class="archive-card-date">
+          {{ post.date | date: '%B %d, %Y' }}
+          <span class="meta-separator" aria-hidden="true">⇢</span>
+          {{ reading_minutes }} min read
+        </p>
         <h2 class="archive-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
         <p class="archive-card-excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</p>
       </div>
       {% if post.keywords and post.keywords != empty %}
       <div class="archive-card-tags">
         {% for keyword in post.keywords %}
-        <span class="tag" data-tag="{{ keyword }}">{{ keyword }}</span>
+        <a
+          class="tag"
+          data-tag="{{ keyword }}"
+          href="{{ '/posts/' | relative_url }}?keyword={{ keyword | uri_escape }}"
+        >
+          {{ keyword }}
+        </a>
         {% endfor %}
       </div>
       {% endif %}

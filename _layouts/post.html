@@ -1,6 +1,11 @@
 ---
 layout: default
 ---
+{% capture reading_minutes %}{% include reading-time.html content=page.content %}{% endcapture %}
+{% assign reading_minutes = reading_minutes | strip %}
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
 <article class="content-card">
   <p class="prompt">{{ site.prompts.post_prefix | default: '> tail -f ' }}{{ page.title | slugify }}</p>
   <header>
@@ -8,6 +13,9 @@ layout: default
     <div class="post-meta">
       <div class="post-meta-line">
         <span class="post-date">{{ page.date | date: '%B %d, %Y' }}</span>
+        <span class="meta-separator" aria-hidden="true">⇢</span>
+        <span class="post-reading-time">{{ reading_minutes }} min read</span>
+        <span class="meta-separator" aria-hidden="true">⇢</span>
         <span class="post-author">by {{ page.author | default: site.author.name }}</span>
       </div>
       {% if page.keywords %}
@@ -34,3 +42,22 @@ layout: default
     {{ content }}
   </div>
 </article>
+
+<script>
+  (function () {
+    const progressBar = document.getElementById('scroll-progress');
+    if (!progressBar) return;
+
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0;
+      progressBar.style.setProperty('--progress', `${(progress * 100).toFixed(2)}%`);
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+  })();
+</script>

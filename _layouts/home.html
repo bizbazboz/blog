@@ -27,7 +27,13 @@ layout: default
   <div class="post-grid">
     {% for post in site.posts %}
     <article class="post-card">
-      <span class="post-date">{{ post.date | date: '%Y-%m-%d' }}</span>
+      {% capture reading_minutes %}{% include reading-time.html content=post.content %}{% endcapture %}
+      {% assign reading_minutes = reading_minutes | strip %}
+      <span class="post-date">
+        {{ post.date | date: '%Y-%m-%d' }}
+        <span class="meta-separator" aria-hidden="true">⇢</span>
+        {{ reading_minutes }} min read
+      </span>
       <h3>
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       </h3>
@@ -35,7 +41,7 @@ layout: default
       {% if post.keywords and post.keywords != empty %}
       <div class="post-tags">
         {% for keyword in post.keywords %}
-        <span class="tag">{{ keyword }}</span>
+        <a class="tag" href="{{ '/posts/' | relative_url }}?keyword={{ keyword | uri_escape }}">{{ keyword }}</a>
         {% endfor %}
       </div>
       {% endif %}

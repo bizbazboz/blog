@@ -8,23 +8,36 @@
   --accent-soft: rgba(60, 255, 150, 0.2);
   --danger: #ff3366;
   --font-stack: "Fira Code", "JetBrains Mono", "Source Code Pro", monospace;
+  --cursor-base: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="%230aff9d"/><circle cx="12" cy="12" r="8" stroke="%230aff9d" stroke-width="1" fill="none"/></svg>') 12 12, crosshair;
+  --cursor-hover: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="5" fill="%230aff9d"/><circle cx="14" cy="14" r="11" stroke="%230aff9d" stroke-width="1.2" fill="none"/></svg>') 14 14, pointer;
 }
 
 * {
-  box-sizing: border-box;
+  body {
+    margin: 0;
+    font-family: var(--font-stack);
+    background: radial-gradient(circle at top, var(--bg-alt) 0%, var(--bg) 55%, #000 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    cursor: var(--cursor-base);
+  }
 }
 
-[hidden] {
-  display: none !important;
+body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
 
-body {
-  margin: 0;
-  font-family: var(--font-stack);
-  background: radial-gradient(circle at top, var(--bg-alt) 0%, var(--bg) 55%, #000 100%);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.6;
+body::-webkit-scrollbar-track {
+  background: rgba(3, 13, 17, 0.6);
+  border-radius: 999px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent), #39c2ff);
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(60, 255, 150, 0.6);
 }
 
 a {
@@ -32,7 +45,33 @@ a {
   text-decoration: none;
 }
 
+a,
+button,
+.btn,
+.tag,
+input,
+textarea,
+select,
+.tag-chip,
+.token-chip {
+  cursor: var(--cursor-base);
+}
+
 a:hover,
+button:hover,
+.btn:hover,
+.tag:hover,
+input:hover,
+textarea:hover,
+a:focus,
+button:focus,
+.btn:focus,
+.tag:focus,
+input:focus,
+textarea:focus {
+  cursor: var(--cursor-hover);
+}
+
 a:focus {
   text-decoration: underline;
 }
@@ -96,9 +135,6 @@ a:focus {
   transition: background 0.2s ease;
 }
 
-.site-nav a:hover {
-  background: var(--accent-soft);
-}
 
 .site-main {
   position: relative;
@@ -156,15 +192,6 @@ a:focus {
   color: var(--muted);
 }
 
-.btn:hover {
-  background: var(--accent);
-  color: #011005;
-}
-
-.btn.secondary:hover {
-  background: var(--muted);
-  color: #001610;
-}
 
 .section-title {
   margin: 0 0 1.5rem;
@@ -188,6 +215,27 @@ a:focus {
   position: relative;
   overflow: hidden;
   min-height: 230px;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(2, 10, 12, 0.7);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.scroll-progress::after {
+  content: "";
+  display: block;
+  width: var(--progress, 0%);
+  height: 100%;
+  background: linear-gradient(90deg, #0aff9d, #38bdf8);
+  box-shadow: 0 0 12px rgba(58, 189, 248, 0.7);
+  transition: width 0.1s ease-out;
 }
 
 .post-card::after {
@@ -236,14 +284,34 @@ a:focus {
   align-items: baseline;
 }
 
+.meta-separator {
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
 .post-date {
   font-weight: 600;
   color: #e9fefa;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .post-author {
   color: #8cf8d0;
   font-style: italic;
+}
+
+.archive-card-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.post-reading-time {
+  color: #7feacf;
+  font-weight: 500;
 }
 
 .tag {
@@ -516,8 +584,7 @@ pre,
   color: #0b1415;
 }
 
-.builder .EasyMDEContainer .editor-toolbar button.active,
-.builder .EasyMDEContainer .editor-toolbar button:hover {
+.builder .EasyMDEContainer .editor-toolbar button.active {
   background: rgba(60, 255, 150, 0.15);
   color: #064438;
 }
@@ -627,10 +694,6 @@ pre,
   line-height: 1;
 }
 
-.token-chip:hover {
-  background: rgba(60, 255, 150, 0.3);
-  transform: translateY(-1px);
-}
 
 .builder-actions {
   display: flex;
@@ -731,8 +794,7 @@ pre,
   transition: background 0.2s ease, color 0.2s ease, border 0.2s ease;
 }
 
-.tag-chip.active,
-.tag-chip:hover {
+.tag-chip.active {
   background: rgba(60, 255, 150, 0.2);
   color: #0b1614;
   border-color: var(--accent);

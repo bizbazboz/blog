@@ -1,0 +1,12 @@
+{% assign wpm = include.wpm | default: 200 %}
+{% assign source = include.content | default: '' %}
+{% assign words = source | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: wpm %}
+{% assign remainder = words | modulo: wpm %}
+{% if remainder > 0 %}
+  {% assign minutes = minutes | plus: 1 %}
+{% endif %}
+{% if minutes == 0 %}
+  {% assign minutes = 1 %}
+{% endif %}
+{{ minutes }}

@@ -19,24 +19,22 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Terminal Transmission
-email: ops@example.com
+email: blog@bizbazboz.uk
 description: >-
   Field notes, packet captures, and late-night debugging sessions from a neon-lit command line.
 lang: en
 timezone: UTC
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://terminal-transmission.dev"
-twitter_username: terminaltx
+url: "https://bizbazboz.uk" # the base hostname & protocol for your site
 github_username:  bizbazboz
 social:
   name: Terminal Transmission
-  links:
-    - https://github.com/bizbazboz/blog
+  github: bizbazboz
 
 author:
-  name: Terminal Transmission Ops
-  email: ops@example.com
-  url: https://terminal-transmission.dev/about/
+  name: BizBazBoz
+  email: blog@bizbazboz.uk
+  url: https://bizbazboz.uk/about/
 
 nav_links:
   - label: home
@@ -64,7 +62,7 @@ prompts:
   post_prefix: "> tail -f "
 
 footer:
-  tagline: running on Cloudflare Pages + Jekyll
+  tagline: stay connected, stay curious
   contact_label: contact
 
 # Build settings
@@ -83,7 +81,7 @@ defaults:
     values:
       layout: post
       robots: index,follow
-      author: Terminal Transmission Ops
+      author: BizBazBoz
   - scope:
       path: ""
       type: "pages"
@@ -111,3 +109,5 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
+  - README.md
+  - build_and_serve.sh
