@@ -5,6 +5,7 @@ permalink: /admin/image-to-base64/
 description: Turn any local image into an inline Markdown snippet.
 robots: noindex
 frame: false
+sitemap: false
 ---
 
 <section class="terminal-grid admin-tool" id="image-base64-tool">

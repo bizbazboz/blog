@@ -5,6 +5,7 @@ permalink: /admin/post-builder/
 description: Compose new Terminal Transmission posts and export ready-to-upload Markdown.
 robots: noindex
 frame: false
+sitemap: false
 ---
 
 <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css" />

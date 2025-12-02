@@ -5,6 +5,7 @@ permalink: /admin/
 description: Quick links to authoring tools and homelab shortcuts.
 robots: noindex
 frame: false
+sitemap: false
 ---
 
 <section class="terminal-grid admin-console">

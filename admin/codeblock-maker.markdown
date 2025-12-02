@@ -5,6 +5,7 @@ permalink: /admin/codeblock-maker/
 description: Generate highlight snippets with language + options.
 robots: noindex
 frame: false
+sitemap: false
 ---
 
 <section class="terminal-grid admin-tool" id="codeblock-builder">

@@ -5,6 +5,7 @@ permalink: /admin/panel/
 description: Quick jumps to internal dashboards and consoles.
 robots: noindex
 frame: false
+sitemap: false
 ---
 
 {% assign links = site.admin.homelab_links %}

@@ -79,11 +79,11 @@ admin:
       description: Access internal web services securely.
     - label: Jellyfin Media Server
       remote_url: https://jellyfin.bizbazboz.uk
-      local_url: https://minibizpi.local:8096
+      local_url: http://minibizpi.local:8096
       description: Stream your media library from anywhere.
     - label: Trilium Notes
       remote_url: https://trilium.bizbazboz.uk
-      local_url: https://minibizpi.local:8080
+      local_url: http://minibizpi.local:8080
       description: Your personal note-taking application.
     - label: CasaOS
       remote_url: https://casa.bizbazboz.uk
