@@ -1,0 +1,41 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Terminal Transmission Neon Grid</title>
+  <desc id="desc">Dark terminal background with neon grid and logo text</desc>
+  <defs>
+    <linearGradient id="gridGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0aff9d" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#24b1ff" stop-opacity="0.8" />
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#0aff9d" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#020b12" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#030b11" />
+  <rect width="1200" height="630" fill="url(#spot)" />
+  <g stroke="url(#gridGlow)" stroke-opacity="0.35" stroke-width="1">
+    <path d="M0 500 H1200" />
+    <path d="M0 540 H1200" />
+    <path d="M0 580 H1200" />
+    <path d="M0 620 H1200" />
+    <path d="M0 460 H1200" />
+    <path d="M0 420 H1200" />
+    <path d="M80 360 V630" />
+    <path d="M200 360 V630" />
+    <path d="M320 360 V630" />
+    <path d="M440 360 V630" />
+    <path d="M560 360 V630" />
+    <path d="M680 360 V630" />
+    <path d="M800 360 V630" />
+    <path d="M920 360 V630" />
+    <path d="M1040 360 V630" />
+    <path d="M1160 360 V630" />
+  </g>
+  <g fill="none" stroke="#0aff9d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <path d="M150 210 h140 l20 30 h180 l20 -30 h140" />
+    <path d="M150 250 h140 l20 30 h180 l20 -30 h140" />
+  </g>
+  <text x="600" y="230" text-anchor="middle" font-family="'Fira Code', 'Courier New', monospace" font-size="42" fill="#0aff9d">TERMINAL</text>
+  <text x="600" y="285" text-anchor="middle" font-family="'Fira Code', 'Courier New', monospace" font-size="54" fill="#24b1ff">TRANSMISSION</text>
+  <text x="600" y="340" text-anchor="middle" font-family="'Fira Code', 'Courier New', monospace" font-size="20" fill="#8df6ff" opacity="0.8">NEON OPS // CLOUD LOG</text>
+</svg>

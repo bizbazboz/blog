@@ -12,6 +12,44 @@
     {% if meta_keywords %}
     <meta name="keywords" content="{{ meta_keywords | join: ', ' }}" />
     {% endif %}
+    {% assign meta_title = page.meta_title | default: page.title | default: site.title %}
+    {% assign raw_description = page.description | default: page.excerpt | default: site.description | default: '' %}
+    {% assign meta_description = raw_description | strip_html | strip_newlines | strip %}
+    {% assign page_path = page.url | default: '/' %}
+    {% assign canonical_url = page_path | absolute_url %}
+    {% if page.og_type %}
+    {% assign og_type = page.og_type %}
+    {% elsif page.layout == 'post' %}
+    {% assign og_type = 'article' %}
+    {% else %}
+    {% assign og_type = 'website' %}
+    {% endif %}
+    {% assign meta_image_source = page.social_image | default: page.banner_image | default: site.social_image %}
+    {% if meta_image_source %}
+    {% assign stripped_image = meta_image_source | strip %}
+    {% if stripped_image contains '://' or stripped_image contains 'data:' %}
+    {% assign meta_image_url = stripped_image %}
+    {% else %}
+    {% assign meta_image_url = stripped_image | absolute_url %}
+    {% endif %}
+    {% endif %}
+    {% assign twitter_domain = canonical_url | replace: 'https://', '' | replace: 'http://', '' | split: '/' | first %}
+    <meta name="description" content="{{ meta_description | escape }}" />
+    <meta property="og:url" content="{{ canonical_url }}" />
+    <meta property="og:type" content="{{ og_type }}" />
+    <meta property="og:title" content="{{ meta_title | escape }}" />
+    <meta property="og:description" content="{{ meta_description | escape }}" />
+    {% if meta_image_url %}
+    <meta property="og:image" content="{{ meta_image_url }}" />
+    {% endif %}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="twitter:domain" content="{{ twitter_domain }}" />
+    <meta property="twitter:url" content="{{ canonical_url }}" />
+    <meta name="twitter:title" content="{{ meta_title | escape }}" />
+    <meta name="twitter:description" content="{{ meta_description | escape }}" />
+    {% if meta_image_url %}
+    <meta name="twitter:image" content="{{ meta_image_url }}" />
+    {% endif %}
     <title>
       {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
     </title>

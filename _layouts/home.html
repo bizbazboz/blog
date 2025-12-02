@@ -25,10 +25,11 @@ layout: default
 <section class="terminal-grid">
   <h2 class="section-title">{{ site.hero.section_title | default: 'latest transmissions' }}</h2>
   <div class="post-grid">
-    {% for post in site.posts %}
+    {% for post in site.posts limit: 4 %}
     <article class="post-card">
       {% capture reading_minutes %}{% include reading-time.html content=post.content %}{% endcapture %}
       {% assign reading_minutes = reading_minutes | strip %}
+      {% assign post_description = post.description | default: post.excerpt | strip_html | truncate: 170 %}
       <span class="post-date">
         {{ post.date | date: '%Y-%m-%d' }}
         <span class="meta-separator" aria-hidden="true">⇢</span>
@@ -37,11 +38,31 @@ layout: default
       <h3>
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       </h3>
-      <p>{{ post.excerpt | strip_html | truncate: 170 }}</p>
+      {% assign raw_banner_image = post.banner_image | default: site.default_banner_image %}
+      {% if raw_banner_image %}
+      {% assign trimmed_banner_image = raw_banner_image | strip %}
+      {% if trimmed_banner_image contains '://' or trimmed_banner_image contains 'data:' %}
+      {% assign banner_src = trimmed_banner_image %}
+      {% else %}
+      {% assign banner_src = trimmed_banner_image | relative_url %}
+      {% endif %}
+      {% assign banner_alt = post.banner_image_name | default: site.default_banner_alt | default: post.title %}
+      <figure class="post-banner">
+        <img src="{{ banner_src }}" alt="{{ banner_alt | escape }}" />
+        {% if post.banner_image_name or post.banner_image_type %}
+        <figcaption>
+          {{ post.banner_image_name | default: 'banner' }}
+          {% if post.banner_image_type %}<span>({{ post.banner_image_type }})</span>{% endif %}
+        </figcaption>
+        {% endif %}
+      </figure>
+      {% endif %}
+      <p>{{ post_description }}</p>
       {% if post.keywords and post.keywords != empty %}
       <div class="post-tags">
         {% for keyword in post.keywords %}
-        <a class="tag" href="{{ '/posts/' | relative_url }}?keyword={{ keyword | uri_escape }}">{{ keyword }}</a>
+        {% assign keyword_text = keyword | append: '' %}
+        <a class="tag" href="{{ '/posts/' | relative_url }}?keyword={{ keyword_text | uri_escape }}">{{ keyword_text }}</a>
         {% endfor %}
       </div>
       {% endif %}

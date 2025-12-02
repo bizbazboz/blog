@@ -4,5 +4,5 @@
 
 layout: home
 title: Command Center
-description: Daily logs from Terminal Transmission—incident writeups, tooling drops, and protocol rants.
+description: Daily logs from Terminal Transmission - incident writeups, tooling drops, and protocol rants.
 ---

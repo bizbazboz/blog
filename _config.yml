@@ -45,6 +45,8 @@ nav_links:
     url: /about/
   - label: rss
     url: /feed.xml
+  - label: admin
+    url: /admin/
 
 hero:
   prompt: "> cat ~/README"
@@ -57,6 +59,10 @@ hero:
       url: /feed.xml
       style: secondary
 
+default_banner_image: /assets/img/default-banner.svg
+default_banner_alt: "Terminal Transmission neon logo"
+social_image: /assets/img/default-banner.svg
+
 prompts:
   page_prefix: "> open "
   post_prefix: "> tail -f "
@@ -64,6 +70,29 @@ prompts:
 footer:
   tagline: stay connected, stay curious
   contact_label: contact
+
+admin:
+  homelab_links:
+    - label: Secure Browser
+      remote_url: https://browser.bizbazboz.uk
+      local_url: http://minibizpi.local:5800
+      description: Access internal web services securely.
+    - label: Jellyfin Media Server
+      remote_url: https://jellyfin.bizbazboz.uk
+      local_url: https://minibizpi.local:8096
+      description: Stream your media library from anywhere.
+    - label: Trilium Notes
+      remote_url: https://trilium.bizbazboz.uk
+      local_url: https://minibizpi.local:8080
+      description: Your personal note-taking application.
+    - label: CasaOS
+      remote_url: https://casa.bizbazboz.uk
+      local_url: http://minibizpi.local
+      description: Manage your home server with ease.
+    - label: Uptime Kuma
+      remote_url: https://uptime.bizbazboz.uk
+      local_url: http://minibizpi.local:3001
+      description: Monitor the uptime of your services.
 
 # Build settings
 theme: null

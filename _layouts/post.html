@@ -21,16 +21,25 @@ layout: default
       {% if page.keywords %}
       <div class="post-tags">
         {% for keyword in page.keywords %}
-        <a class="tag" href="{{ '/posts/' | relative_url }}?keyword={{ keyword | uri_escape }}">{{ keyword }}</a>
+        {% assign keyword_text = keyword | append: '' %}
+        <a class="tag" href="{{ '/posts/' | relative_url }}?keyword={{ keyword_text | uri_escape }}">{{ keyword_text }}</a>
         {% endfor %}
       </div>
       {% endif %}
     </div>
   </header>
   <div class="post-body">
-    {% if page.banner_image %}
+    {% assign raw_banner_image = page.banner_image | default: site.default_banner_image %}
+    {% if raw_banner_image %}
+    {% assign trimmed_banner_image = raw_banner_image | strip %}
+    {% if trimmed_banner_image contains '://' or trimmed_banner_image contains 'data:' %}
+    {% assign banner_src = trimmed_banner_image %}
+    {% else %}
+    {% assign banner_src = trimmed_banner_image | relative_url %}
+    {% endif %}
+    {% assign banner_alt = page.banner_image_name | default: site.default_banner_alt | default: page.title | default: site.title %}
     <figure class="post-banner">
-      <img src="{{ page.banner_image | strip }}" alt="{{ page.banner_image_name | default: page.title | escape }}" />
+      <img src="{{ banner_src }}" alt="{{ banner_alt | escape }}" />
       {% if page.banner_image_name or page.banner_image_type %}
       <figcaption>
         {{ page.banner_image_name | default: 'banner' }}
