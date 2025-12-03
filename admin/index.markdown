@@ -46,5 +46,19 @@ sitemap: false
       <p>Jump to dashboards and consoles that keep the stack humming.</p>
       <a class="btn" href="{{ '/admin/panel/' | relative_url }}">view links</a>
     </article>
+
+    <article class="admin-card">
+      <p class="admin-card-label">remote</p>
+      <h2>Codespace Editor</h2>
+      <p>Drop straight into the hosted VS Code session for live edits.</p>
+      <a class="btn" href="https://cautious-space-fishstick-q69449q4g4jf45jx.github.dev/" target="_blank" rel="noopener noreferrer">open editor</a>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-card-label">status</p>
+      <h2>Cloudflare Pages</h2>
+      <p>Check deploy health, logs, and traffic from the dashboard.</p>
+      <a class="btn" href="https://dash.cloudflare.com/c55c7af78b66b0be6a8b177dcfe0a0ba/pages/view/cdn" target="_blank" rel="noopener noreferrer">view status</a>
+    </article>
   </div>
 </section>
