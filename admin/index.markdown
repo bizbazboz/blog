@@ -58,7 +58,7 @@ sitemap: false
       <p class="admin-card-label">status</p>
       <h2>Cloudflare Pages</h2>
       <p>Check deploy health, logs, and traffic from the dashboard.</p>
-      <a class="btn" href="https://dash.cloudflare.com/c55c7af78b66b0be6a8b177dcfe0a0ba/pages/view/cdn" target="_blank" rel="noopener noreferrer">view status</a>
+      <a class="btn" href="https://dash.cloudflare.com/c55c7af78b66b0be6a8b177dcfe0a0ba/workers-and-pages" target="_blank" rel="noopener noreferrer">view status</a>
     </article>
   </div>
 </section>
