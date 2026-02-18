@@ -75,23 +75,23 @@ admin:
   homelab_links:
     - label: Secure Browser
       remote_url: https://browser.bizbazboz.uk
-      local_url: http://minibizpi.local:5800
+      local_url: http://10.20.30.96:5800
       description: Access internal web services securely.
     - label: Jellyfin Media Server
       remote_url: https://jellyfin.bizbazboz.uk
-      local_url: http://minibizpi.local:8096
+      local_url: http://10.20.30.96:8096
       description: Stream your media library from anywhere.
     - label: Trilium Notes
       remote_url: https://trilium.bizbazboz.uk
-      local_url: http://minibizpi.local:8080
+      local_url: http://10.20.30.96:8080
       description: Your personal note-taking application.
     - label: CasaOS
       remote_url: https://casa.bizbazboz.uk
-      local_url: http://minibizpi.local
+      local_url: http://10.20.30.96
       description: Manage your home server with ease.
     - label: Uptime Kuma
       remote_url: https://uptime.bizbazboz.uk
-      local_url: http://minibizpi.local:3001
+      local_url: http://10.20.30.96:3001
       description: Monitor the uptime of your services.
 
 # Build settings
