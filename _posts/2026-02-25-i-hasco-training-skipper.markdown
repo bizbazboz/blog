@@ -1156,7 +1156,7 @@ It works by setting the video’s `playbackRate` property and listening for even
 
 Here’s the full script:
 
-{% highlight javascript linenos %}
+{% highlight javascript %}
 (function() {
     const video = document.querySelector("video");
     if (!video) {
@@ -1229,7 +1229,7 @@ You must convert the script into a single-line bookmarklet.
 
 Use this:
 
-{% highlight javascript linenos %}
+{% highlight javascript %}
 javascript:(function(){const video=document.querySelector("video");if(!video){console.log("No video found.");return;}video.controls=true;video.removeAttribute("disablepictureinpicture");video.removeAttribute("controlsList");video.removeAttribute("disableremoteplayback");function setSpeed(speed){try{video.playbackRate=speed;console.log("Playback speed set to "+speed+"x");}catch(err){console.error("Error setting speed:",err);}}video.addEventListener("loadedmetadata",()=>setSpeed(15));video.addEventListener("play",()=>setSpeed(15));setSpeed(15);})();
 {% endhighlight %}
 
