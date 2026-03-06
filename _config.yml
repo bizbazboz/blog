@@ -25,7 +25,7 @@ description: >-
 lang: en
 timezone: UTC
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://bizbazboz.uk" # the base hostname & protocol for your site
+url: "https://blog.bizbazboz.uk" # the base hostname & protocol for your site
 github_username:  bizbazboz
 social:
   name: Terminal Transmission
@@ -34,7 +34,6 @@ social:
 author:
   name: BizBazBoz
   email: blog@bizbazboz.uk
-  url: https://bizbazboz.uk/about/
 
 nav_links:
   - label: home
