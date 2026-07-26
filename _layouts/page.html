@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="page-shell site-shell">
+  <header class="page-masthead" data-reveal>
+    <p class="eyebrow">{{ site.title | escape }} / {{ page.title | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.description -%}<p class="page-description">{{ page.description | escape }}</p>{%- endif -%}
+  </header>
+  <div class="prose page-prose" data-article-content>
+    {{ content }}
+  </div>
+</article>

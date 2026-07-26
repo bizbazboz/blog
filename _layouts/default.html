@@ -1,0 +1,14 @@
+<!doctype html>
+<html class="no-js" lang="{{ page.lang | default: site.lang | default: "en" }}">
+  {%- include head.html -%}
+  <body data-layout="{{ page.layout | default: "default" }}" data-search-index="{{ "/assets/search-index.json" | relative_url }}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
+    {%- include header.html -%}
+    <main class="site-main" id="main-content">
+      {{ content }}
+    </main>
+    {%- include footer.html -%}
+    <script src="{{ "/assets/js/site.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>
+  </body>
+</html>

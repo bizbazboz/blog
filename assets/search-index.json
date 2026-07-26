@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /assets/search-index.json
+---
+[
+{%- for post in site.posts -%}
+  {%- assign words = post.content | strip_html | number_of_words -%}
+  {%- assign minutes = words | plus: 219 | divided_by: 220 -%}
+  {%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "date": {{ post.date | date_to_xmlschema | jsonify }},
+    "description": {{ post.description | default: post.excerpt | strip_html | strip | jsonify }},
+    "keywords": {{ post.keywords | jsonify }},
+    "banner_image": {% if post.banner_image %}{{ post.banner_image | relative_url | jsonify }}{% else %}null{% endif %},
+    "banner_width": {{ post.banner_width | default: 1200 }},
+    "banner_height": {{ post.banner_height | default: 630 }},
+    "banner_alt": {{ post.banner_image_name | default: post.title | jsonify }},
+    "reading_time": {{ minutes }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

@@ -1,0 +1,24 @@
+<header class="site-header" data-site-header>
+  <div class="site-shell header-inner">
+    <a class="site-brand" href="{{ "/" | relative_url }}" aria-label="{{ site.title | escape }} home">
+      <span class="brand-prompt" aria-hidden="true">&gt;_</span>
+      <span class="brand-copy">
+        <strong>{{ site.title | escape }}</strong>
+        <small>{{ site.tagline | escape }}</small>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-nav-toggle>
+      <span class="sr-only">Open navigation</span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-site-nav>
+      <a href="{{ "/" | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ "/posts/" | relative_url }}"{% if page.url == "/posts/" or page.layout == "post" %} aria-current="page"{% endif %}>Archive</a>
+      <a href="{{ "/about/" | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+    </nav>
+  </div>
+</header>

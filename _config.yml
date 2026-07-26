@@ -1,0 +1,57 @@
+title: BizBazBoz Blog
+author: BizBazBoz
+email: blog@bizbazboz.uk
+description: Practical posts about cloud, dev, deployment and the fixes worth writing down.
+tagline: Code, cloud, and useful fixes.
+lang: en
+timezone: UTC
+url: https://blog.bizbazboz.uk
+baseurl: ""
+
+home:
+  primary_action: Read the latest post
+  secondary_action: Browse all posts
+  status_label: Status
+  status_value: Online
+  count_label: Posts
+  updated_label: Updated
+  empty_update: No posts yet
+  scroll_label: Latest post
+  latest:
+    label: 01 / Latest post
+    title: Recently published
+    description: The newest guide, experiment, or fix from the blog.
+  topics:
+    label: 02 / Topics
+    title: Browse by subject
+    description: Find posts by platform, language, or problem area.
+  recent:
+    label: 03 / More posts
+    title: From the blog
+    link: View every post
+
+footer:
+  links:
+    - label: RSS feed
+      path: /feed.xml
+    - label: GitHub
+      url: &github_url https://github.com/bizbazboz
+      rel: me
+
+social:
+  links:
+    - *github_url
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+permalink: /posts/:title/
+
+exclude:
+  - run.sh
+  - post_editor.py
+  - Gemfile
+  - Gemfile.lock
+  - vendor

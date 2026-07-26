@@ -1,0 +1,26 @@
+{%- assign card_post = include.post -%}
+{%- assign card_description = card_post.description | default: card_post.excerpt | strip_html | strip | truncate: 180 -%}
+{%- assign card_keywords = card_post.keywords | default: empty -%}
+<article class="post-card{% if include.featured %} post-card-featured{% endif %}" data-post-card data-post-url="{{ card_post.url | relative_url }}" data-search-text="{{ card_post.title | append: " " | append: card_description | downcase | escape }}" data-keywords="{{ card_keywords | join: "|" | downcase | escape }}" data-reveal>
+  {%- if card_post.banner_image -%}
+    <a class="post-card-media" href="{{ card_post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ card_post.banner_image | relative_url }}"
+           alt="{{ card_post.banner_image_name | default: card_post.title | escape }}"
+           width="{{ card_post.banner_width | default: 1200 }}"
+           height="{{ card_post.banner_height | default: 630 }}"
+           loading="{% if include.eager %}eager{% else %}lazy{% endif %}"
+           decoding="async">
+    </a>
+  {%- endif -%}
+  <div class="post-card-content">
+    {%- include post-meta.html post=card_post -%}
+    <h3><a href="{{ card_post.url | relative_url }}">{{ card_post.title | escape }}</a></h3>
+    {%- if card_description != "" -%}<p>{{ card_description }}</p>{%- endif -%}
+    {%- if card_keywords.size > 0 -%}
+      <ul class="topic-list" aria-label="Topics">
+        {%- for keyword in card_keywords limit: 3 -%}<li>{{ keyword }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <a class="post-card-link" href="{{ card_post.url | relative_url }}" aria-label="Read {{ card_post.title | escape }}">Read post <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</article>

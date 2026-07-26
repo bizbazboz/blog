@@ -1,0 +1,18 @@
+<footer class="site-footer">
+  <div class="site-shell footer-grid">
+    <div>
+      <a class="footer-brand" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+      <p>{{ site.tagline | escape }}</p>
+    </div>
+    <div class="footer-channel">
+      {%- for link in site.footer.links -%}
+        {%- if link.path -%}
+          <a href="{{ link.path | relative_url }}"{% if link.rel %} rel="{{ link.rel | escape }}"{% endif %}>{{ link.label | escape }}</a>
+        {%- else -%}
+          <a href="{{ link.url | escape }}"{% if link.rel %} rel="{{ link.rel | escape }}"{% endif %}>{{ link.label | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <p class="footer-meta">&copy; {{ site.time | date: "%Y" }} {{ site.author | escape }}.</p>
+  </div>
+</footer>

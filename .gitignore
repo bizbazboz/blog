@@ -1,0 +1,5 @@
+/vendor/
+/.bundle/
+/_site/
+/_site-*/
+/__pycache__/

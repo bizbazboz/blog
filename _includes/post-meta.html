@@ -1,0 +1,9 @@
+{%- assign meta_post = include.post | default: page -%}
+{%- assign word_count = meta_post.content | strip_html | number_of_words -%}
+{%- assign reading_time = word_count | plus: 219 | divided_by: 220 -%}
+{%- if reading_time < 1 -%}{%- assign reading_time = 1 -%}{%- endif -%}
+<div class="post-meta-line">
+  <time datetime="{{ meta_post.date | date_to_xmlschema }}">{{ meta_post.date | date: "%b %-d, %Y" }}</time>
+  <span>{{ reading_time }} min read</span>
+  {%- if include.author and meta_post.author -%}<span>{{ meta_post.author | escape }}</span>{%- endif -%}
+</div>
